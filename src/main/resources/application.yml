@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payment-api
+
+  datasource:
+    url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:payment_db}
+    username: ${DATABASE_USER:payment}
+    password: ${DATABASE_PASSWORD:payment}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-change-this-secret}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
